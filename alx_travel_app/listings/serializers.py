@@ -1,10 +1,16 @@
 from rest_framework import serializers
-from .models import Listing, Booking
+from .models import Listing, Booking, User, Location
 
 
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ('user_id', 'first_name', 'last_name', 'email_address')
+        
+        
 class LocationSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Listing
+        model = Location
         fields = '__all__'
 
 
